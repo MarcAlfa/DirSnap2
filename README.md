@@ -25,7 +25,7 @@ To update, replace the folder content with the new version: your `config.json` (
 
 The title bar holds up to **9 Workspaces**, each with up to **9 tabs**. Click **+** in the title bar to create a Workspace at the current folder. Double-click its name to rename it or change its color. Right-click a Workspace and choose **Move left** or **Move right**, or drag it onto another Workspace. The arrow menu also lets you switch and reorder Workspaces in narrow windows. Right-click a Workspace to close it or a tab to move it to another Workspace. Moving the only tab leaves a new tab at the same path.
 
-DirSnap restores the last Workspace, selected tab and folder on startup. Other Workspaces load when first selected and remember their own active tab. Existing tabs become Workspace 1 on upgrade.
+DirSnap restores the last Workspace, selected tab and folder on startup. Other Workspaces load when first selected and remember their own active tab. Existing tabs become Workspace 1 on upgrade. To back up all Workspaces, close DirSnap and copy the `config.json` next to `DirSnap2.exe` to a safe location.
 
 Each **tab** has two resizable panels:
 
