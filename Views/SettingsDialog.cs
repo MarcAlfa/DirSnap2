@@ -163,7 +163,7 @@ public sealed class SettingsDialog : ContentDialog
             UpdateThemeVisuals(true);
             if (_parentWindow is MainWindow mw)
             {
-                foreach (var tab in mw.ViewModel.Tabs) tab.Refresh();
+                foreach (var tab in mw.ViewModel.LoadedTabs) tab.Refresh();
             }
         };
 
@@ -176,7 +176,7 @@ public sealed class SettingsDialog : ContentDialog
             UpdateThemeVisuals(false);
             if (_parentWindow is MainWindow mw)
             {
-                foreach (var tab in mw.ViewModel.Tabs) tab.Refresh();
+                foreach (var tab in mw.ViewModel.LoadedTabs) tab.Refresh();
             }
         };
 
@@ -259,7 +259,7 @@ public sealed class SettingsDialog : ContentDialog
 
             if (_parentWindow is MainWindow mw)
             {
-                foreach (var tab in mw.ViewModel.Tabs)
+                foreach (var tab in mw.ViewModel.LoadedTabs)
                 {
                     tab.NotifyEditorFontSizeChanged();
                 }

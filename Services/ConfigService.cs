@@ -134,11 +134,23 @@ public sealed class ConfigService : IConfigService
 
     private void SanitizeConfig()
     {
+        Current.Workspaces ??= new();
+        Current.Workspaces.RemoveAll(w => w == null);
+        if (Current.Workspaces.Count == 0)
+            Current.Workspaces.Add(Current.Workspace ?? new());
+        foreach (var workspace in Current.Workspaces)
+        {
+            workspace.Tabs ??= new();
+            workspace.Tabs.RemoveAll(t => t == null);
+        }
+        Current.ActiveWorkspace = Math.Clamp(Current.ActiveWorkspace, 0, Current.Workspaces.Count - 1);
+        Current.Workspace = Current.Workspaces[Current.ActiveWorkspace];
+
         // v0.1.1: the default sort became "last modified first"; tabs saved before keep
         // their old "name" sort otherwise. Applied once, later header clicks are kept.
         if (!Current.SortMtimeDefaultApplied)
         {
-            foreach (var tab in Current.Workspace.Tabs)
+            foreach (var tab in Current.Workspaces.SelectMany(w => w.Tabs))
             {
                 tab.SortCol = "mtime";
                 tab.SortDesc = true;
@@ -149,7 +161,7 @@ public sealed class ConfigService : IConfigService
         // v0.2.2: word wrap is off by default; tabs saved before had it on. Applied once.
         if (!Current.WrapOffDefaultApplied)
         {
-            foreach (var tab in Current.Workspace.Tabs)
+            foreach (var tab in Current.Workspaces.SelectMany(w => w.Tabs))
                 tab.EditorWrap = false;
             Current.EditorWrap = false;
             Current.WrapOffDefaultApplied = true;

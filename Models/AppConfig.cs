@@ -52,6 +52,12 @@ public sealed class WorkspaceTabState
 
 public sealed class WorkspaceState
 {
+    [JsonPropertyName("name")]
+    public string Name { get; set; } = "Workspace 1";
+
+    [JsonPropertyName("color")]
+    public int Color { get; set; }
+
     [JsonPropertyName("tabs")]
     public List<WorkspaceTabState> Tabs { get; set; } = new();
 
@@ -162,6 +168,13 @@ public sealed class AppConfig
     [JsonPropertyName("window")]
     public WindowPlacement Window { get; set; } = new();
 
+    [JsonPropertyName("workspaces")]
+    public List<WorkspaceState> Workspaces { get; set; } = new();
+
+    [JsonPropertyName("active_workspace")]
+    public int ActiveWorkspace { get; set; }
+
+    // Mirror the current workspace for earlier versions.
     [JsonPropertyName("workspace")]
     public WorkspaceState Workspace { get; set; } = new();
 }

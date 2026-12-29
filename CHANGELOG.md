@@ -216,3 +216,7 @@ Development history, from the first setup to the current version. The [README](R
 - [x] **Phase 29: Version 0.2.11 - Preview Loading and Copy File or Folder Name**
   - [x] Dismiss the preview loading indicator when the selection or tab changes. Log preview loading, layout, and shutdown stages to help diagnose freezes.
   - [x] Click a file or folder icon in the list, tree, or Folder contents panel to copy its name, including the file extension.
+- [x] **Phase 30: Version 0.2.12 - Workspaces**
+  - [x] Organize up to nine tabs in each of nine named, color-coded Workspaces. Drag Workspaces to reorder them or use Move left and Move right. Right-click a tab to move it to another Workspace.
+  - [x] Restore the last Workspace, selected tab and folder at startup. Load other Workspaces on demand and migrate existing tabs into Workspace 1.
+  - [x] Check all open Workspaces for unsaved edits on exit.

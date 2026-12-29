@@ -85,6 +85,7 @@ public sealed partial class MainWindow : Window
         // 4. Set Window Icon & Restore Multi-Monitor Geometry
         ConfigureWindow();
         ConfigureTitleBar();
+        InitializeWorkspaces();
 
         // 5. Initialize Theme & Accent Color
         _themeService.Initialize(
@@ -394,7 +395,7 @@ public sealed partial class MainWindow : Window
                     return;
                 }
 
-                var dirtyTabs = ViewModel.Tabs.Where(t => t.IsEditorDirty || t.IsSaving).ToList();
+                var dirtyTabs = ViewModel.LoadedTabs.Where(t => t.IsEditorDirty || t.IsSaving).ToList();
                 if (dirtyTabs.Count > 0)
                 {
                     e.Cancel = true;
@@ -403,7 +404,6 @@ public sealed partial class MainWindow : Window
                     {
                         foreach (var dirtyTab in dirtyTabs)
                         {
-                            ViewModel.ActiveTab = dirtyTab;
                             bool proceed = await dirtyTab.ConfirmDiscardUnsavedChangesAsync(((FrameworkElement)Content).XamlRoot);
                             if (!proceed)
                                 return;
@@ -867,7 +867,7 @@ public sealed partial class MainWindow : Window
                 XamlRoot = ((FrameworkElement)Content).XamlRoot
             };
             await dialog.ShowAsync();
-            foreach (var tab in ViewModel.Tabs)
+            foreach (var tab in ViewModel.LoadedTabs)
             {
                 tab.Refresh();
             }

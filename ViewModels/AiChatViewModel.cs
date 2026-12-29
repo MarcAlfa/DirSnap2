@@ -95,8 +95,22 @@ public sealed partial class AiChatViewModel : ObservableObject
 
         TabItems.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasTabItems));
 
+        var observedTabs = _main.Tabs;
+        void TabsChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs args)
+        {
+            WatchTabs();
+            RefreshContextLabels();
+        }
+        observedTabs.CollectionChanged += TabsChanged;
         _main.PropertyChanged += (_, e) =>
         {
+            if (e.PropertyName == nameof(MainViewModel.Tabs))
+            {
+                observedTabs.CollectionChanged -= TabsChanged;
+                observedTabs = _main.Tabs;
+                observedTabs.CollectionChanged += TabsChanged;
+                WatchTabs();
+            }
             if (e.PropertyName == nameof(MainViewModel.ActiveTab))
             {
                 // A new current tab: only its file is ticked, the others are a click away
@@ -105,11 +119,6 @@ public sealed partial class AiChatViewModel : ObservableObject
                     _selectedTabs.Add(_main.ActiveTab);
                 RefreshContextLabels();
             }
-        };
-        _main.Tabs.CollectionChanged += (_, _) =>
-        {
-            WatchTabs();
-            RefreshContextLabels();
         };
         _main.SnapList.ItemsChanged += (_, _) => RefreshContextLabels();
 

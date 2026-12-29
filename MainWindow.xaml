@@ -39,21 +39,33 @@
                                Foreground="{ThemeResource AppAccentBrush}" VerticalAlignment="Center" />
                 </Border>
             </StackPanel>
+            <Grid Grid.Column="3" x:Name="WorkspaceArea" Margin="14,0,72,0" VerticalAlignment="Center">
+                <StackPanel x:Name="WorkspaceStrip" Orientation="Horizontal" HorizontalAlignment="Left" Spacing="4">
+                    <StackPanel x:Name="WorkspaceButtons" Orientation="Horizontal" Spacing="4"/>
+                    <Button x:Name="NewWorkspace" Width="28" Height="28" Padding="0" CornerRadius="14"
+                            ToolTipService.ToolTip="New Workspace" Click="NewWorkspace_Click">
+                        <FontIcon Glyph="&#xE710;" FontSize="12"/>
+                    </Button>
+                    <Button Width="28" Height="28" Padding="0" CornerRadius="14"
+                            ToolTipService.ToolTip="All Workspaces" Click="WorkspaceMenu_Click">
+                        <FontIcon Glyph="&#xE70D;" FontSize="12"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
         </Grid>
 
         <!-- ==================== 0: TAB VIEW HEADER ==================== -->
         <TabView Grid.Row="1"
                  x:Name="MainTabView"
                  TabWidthMode="SizeToContent"
-                 TabItemsSource="{Binding Tabs}"
-                 SelectedItem="{Binding ActiveTab, Mode=TwoWay}"
+                 SelectionChanged="MainTabView_SelectionChanged"
                  CanReorderTabs="True"
                  CanDragTabs="True"
                  AddTabButtonClick="MainTabView_AddTabButtonClick"
                  TabCloseRequested="MainTabView_TabCloseRequested">
             <TabView.TabItemTemplate>
                 <DataTemplate>
-                    <TabViewItem ToolTipService.ToolTip="{Binding CurrentPath}">
+                    <TabViewItem ToolTipService.ToolTip="{Binding CurrentPath}" RightTapped="Tab_RightTapped">
                         <TabViewItem.Header>
                             <Border Background="{Binding TabHeaderBackground}"
                                     BorderBrush="{Binding TabHeaderBorderBrush}"

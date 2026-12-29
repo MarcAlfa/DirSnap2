@@ -2,7 +2,7 @@
 
 **DirSnap 2** is a fast Windows 11 file browser with a built-in text preview and editor, made for working with folders full of notes, scripts and code (Markdown, PL/SQL, Python, JavaScript...). It is written in **C# / .NET 8 / WinUI 3** (Windows App SDK, unpackaged) and replaces the Python/Tkinter DirSnap v1.
 
-- **Current version**: `0.2.11` (single source: `AppConstants.AppVersion` in `AppConstants.cs`)
+- **Current version**: `0.2.12` (single source: `AppConstants.AppVersion` in `AppConstants.cs`)
 - **History**: [CHANGELOG.md](CHANGELOG.md) · **Next ideas**: [TODO.md](TODO.md)
 - **UI language**: English
 - **License**: [MIT](LICENSE)
@@ -23,7 +23,11 @@ To update, replace the folder content with the new version: your `config.json` (
 
 ## Layout
 
-Each **tab** (up to 9, reorderable, restored at startup) has two resizable panels:
+The title bar holds up to **9 Workspaces**, each with up to **9 tabs**. Click **+** in the title bar to create a Workspace at the current folder. Double-click its name to rename it or change its color. Right-click a Workspace and choose **Move left** or **Move right**, or drag it onto another Workspace. The arrow menu also lets you switch and reorder Workspaces in narrow windows. Right-click a Workspace to close it or a tab to move it to another Workspace. Moving the only tab leaves a new tab at the same path.
+
+DirSnap restores the last Workspace, selected tab and folder on startup. Other Workspaces load when first selected and remember their own active tab. Existing tabs become Workspace 1 on upgrade.
+
+Each **tab** has two resizable panels:
 
 - **Left**: the file list of the current folder, with the *Folder contents* panel under it.
 - **Right**: the preview / editor of the selected file, with the find bar, the *Outline* panel and a footer (path, line counter, encoding, line endings).

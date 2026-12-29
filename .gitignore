@@ -29,6 +29,7 @@ config.json
 # Release output (Publish_DirSnap2.bat)
 publish/
 
-# Local notes for Claude Code (not shared)
+# Local project instructions (not shared)
+/AGENTS.md
 CLAUDE.local.md
 PLAN_AI.md
